@@ -18,13 +18,14 @@ namespace InfosoftOJTAssessment
                 SqlDataAdapter da = new SqlDataAdapter(@"
                     SELECT 
                         v.Title,
+                        v.Category,
                         v.Quantity AS TotalQuantity,
                         COUNT(r.RentalID) AS RentedQuantity
                     FROM Videos v
                     LEFT JOIN Rentals r 
                         ON v.VideoID = r.VideoID AND r.Status = 'RENTED'
                     WHERE v.IsDeleted = 0
-                    GROUP BY v.VideoID, v.Title, v.Quantity
+                    GROUP BY v.VideoID, v.Title, v.Category, v.Quantity
                     ORDER BY v.Title ASC", con);
 
                 DataTable dt = new DataTable();
